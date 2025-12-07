@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 set -euo pipefail
 if [ -f reports/qemu.pid ]; then
   PID=$(cat reports/qemu.pid || true)

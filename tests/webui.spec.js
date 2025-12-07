@@ -1,9 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
 test.use({
-  // важное: у OpenBMC самоподписанный сертификат
   ignoreHTTPSErrors: true,
-  // скриншоты только по запросу в коде
+ 
   screenshot: 'off',
 });
 
@@ -15,8 +14,6 @@ test.describe.configure({ mode: 'serial' });
 
 test('Login page opens and (optionally) login', async ({ page }) => {
   await page.context().setDefaultNavigationTimeout(30000);
-
-  // Попытаемся basic-auth (если поддерживается сборкой)
   try {
     await page.context().setHTTPCredentials({ username: USER, password: PASS });
   } catch {}
@@ -24,7 +21,6 @@ test('Login page opens and (optionally) login', async ({ page }) => {
   await page.goto(`${OOBMC}/`, { waitUntil: 'domcontentloaded' });
   await page.screenshot({ path: 'reports/webui-open.png' });
 
-  // Если есть форма логина — попробуем ввести учётку
   const loginField = page.locator('input[type="text"], input[name="username"]');
   const passField  = page.locator('input[type="password"]');
   if (await loginField.count() && await passField.count()) {

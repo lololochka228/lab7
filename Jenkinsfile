@@ -2,7 +2,6 @@ pipeline {
   agent {
     dockerfile {
       filename 'ci/Dockerfile'
-      // билд агента из Dockerfile в репо (в нём установим qemu, python, node, playwright, locust)
     }
   }
 
@@ -18,7 +17,7 @@ pipeline {
     OOBMC_SSH   = '127.0.0.1'
     OOBMC_SSH_PORT = '2222'
     OOBMC_USER  = 'root'
-    OOBMC_PASS  = '0penBmc'  // при необходимости замени на свои
+    OOBMC_PASS  = '0penBmc'  
     REPORTS_DIR = 'reports'
   }
 

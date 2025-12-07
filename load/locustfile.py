@@ -8,7 +8,6 @@ class BmcUser(HttpUser):
     wait_time = between(0.1, 0.5)
 
     def on_start(self):
-        # HTTPS self-signed: отключаем верификацию
         self.client.verify = False
         self.client.auth = (USER, PASS)
 

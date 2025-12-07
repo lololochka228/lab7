@@ -1,4 +1,3 @@
-# Лёгкий контейнер с нужными тулзами: qemu, python, node, playwright, curl, git
 FROM ubuntu:22.04
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -11,8 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xvfb \
     && rm -rf /var/lib/apt/lists/*
 
-# Обновим pip (совмещённый окружением)
+
 RUN python3 -m pip install --no-cache-dir --upgrade pip
 
-# Playwright установится на этапе pipeline (npx playwright install --with-deps)
 WORKDIR /workspace
